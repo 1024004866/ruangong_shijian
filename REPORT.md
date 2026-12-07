@@ -1,0 +1,30 @@
+# 软件工程实践一报告
+
+## 1. 原项目结构分析
+
+项目是一个命令行文字探险游戏。玩家通过输入命令，在大学的五个房间之间移动。
+
+- `Main`：创建 `Game` 对象，调用 `play()` 启动游戏。
+- `Game`：创建房间和出口，维护当前位置，运行命令循环。
+- `Parser`：读取一行输入，提取前两个单词，生成 `Command`。
+- `CommandWords`：保存并检查有效命令 `go`、`quit`、`help`。
+- `Command`：保存命令词和第二个词。
+- `Room`：保存房间描述及通往其他房间的出口。
+
+```mermaid
+classDiagram
+    Main --> Game : 创建并启动
+    Game --> Parser : 读取命令
+    Game --> Room : 维护当前位置
+    Parser --> CommandWords : 校验命令
+    Parser --> Command : 创建
+    Room --> Room : 出口连接
+```
+
+## 2. 原版运行记录
+
+成功启动游戏。`help` 显示有效命令；`go` 未提供方向时提示“Go where?”；`go north` 在起点提示没有出口；`go east` 进入阶梯教室；`quit` 结束游戏。
+
+## 3. 现有问题与改进计划
+
+`Game.processCommand()` 用连续的 `if/else if` 分派命令。新增命令时，需要修改这个方法及 `CommandWords`，命令越多，方法越长。后续计划改进命令分派，并增加功能和对应测试。
