@@ -2,6 +2,8 @@ package cn.edu.whut.sept.zuul;
 
 import java.util.HashMap;
 import java.util.Map;
+import java.util.ArrayDeque;
+import java.util.Deque;
 import java.util.function.Function;
 
 /**
@@ -11,6 +13,7 @@ public class Game
 {
     private Parser parser;
     private Room currentRoom;
+    private final Deque<Room> roomHistory = new ArrayDeque<>();
     private final Map<String, Function<Command, Boolean>> handlers = new HashMap<>();
 
     /**
@@ -27,6 +30,10 @@ public class Game
         });
         handlers.put("go", command -> {
             goRoom(command);
+            return false;
+        });
+        handlers.put("back", command -> {
+            goBack(command);
             return false;
         });
         handlers.put("quit", this::quit);
@@ -140,7 +147,27 @@ public class Game
             System.out.println("There is no door!");
         }
         else {
+            roomHistory.push(currentRoom);
             currentRoom = nextRoom;
+            System.out.println(currentRoom.getLongDescription());
+        }
+    }
+
+    /**
+     * 沿已走过的路径退回一个房间；没有历史记录时保持原位。
+     *
+     * @param command 不接受第二个词的回退命令
+     */
+    private void goBack(Command command)
+    {
+        if (command.hasSecondWord()) {
+            System.out.println("Back takes no direction.");
+        }
+        else if (roomHistory.isEmpty()) {
+            System.out.println("You cannot go back.");
+        }
+        else {
+            currentRoom = roomHistory.pop();
             System.out.println(currentRoom.getLongDescription());
         }
     }

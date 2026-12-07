@@ -41,3 +41,9 @@ classDiagram
 javac -encoding UTF-8 -d out src/cn/edu/whut/sept/zuul/*.java test/cn/edu/whut/sept/zuul/GameTest.java
 java -cp out cn.edu.whut.sept.zuul.GameTest
 ```
+
+## 6. 功能扩充一：逐层回退
+
+新增 `back` 命令。每次 `go` 成功进入相邻房间时，将原房间压入历史栈；`back` 从栈顶取出前一个房间。无效方向不会改变历史。到达起点且没有历史记录时，提示无法继续回退；`back` 后附加参数时不改变位置。
+
+回归测试增加连续回退、起点回退和无效参数三种情况，运行结果为 `9 tests passed`。

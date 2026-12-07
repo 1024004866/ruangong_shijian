@@ -17,7 +17,15 @@ public class GameTest {
         assertOutputContains("go north\nquit\n", "There is no door!");
         assertOutputContains("unknown\nquit\n", "I don't know what you mean...");
         assertOutputInOrder("quit now\nhelp\nquit\n", "Quit what?", "Your command words are:");
-        System.out.println("6 tests passed");
+        assertOutputContains("back\nquit\n", "You cannot go back.");
+        assertOutputSequence("go south\ngo east\nback\nback\nback\nquit\n",
+                "You are in a computing lab.", "You are in the computing admin office.",
+                "You are in a computing lab.", "You are outside the main entrance",
+                "You cannot go back.");
+        assertOutputSequence("go east\nback west\nback\nquit\n",
+                "You are in a lecture theater.", "Back takes no direction.",
+                "You are outside the main entrance");
+        System.out.println("9 tests passed");
     }
 
     private static void assertOutputContains(String input, String expected) {
@@ -33,6 +41,18 @@ public class GameTest {
         int secondIndex = actual.indexOf(second);
         if (firstIndex < 0 || secondIndex <= firstIndex) {
             throw new AssertionError("Expected in order: " + first + ", " + second + "\nActual:\n" + actual);
+        }
+    }
+
+    private static void assertOutputSequence(String input, String... expected) {
+        String actual = runGame(input);
+        int cursor = 0;
+        for (String part : expected) {
+            int next = actual.indexOf(part, cursor);
+            if (next < 0) {
+                throw new AssertionError("Missing in sequence: " + part + "\nActual:\n" + actual);
+            }
+            cursor = next + part.length();
         }
     }
 
