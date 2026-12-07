@@ -22,14 +22,17 @@ public class Item {
         this.weight = weight;
     }
 
+    /** @return 命令中使用的物品名称 */
     public String getName() {
         return name;
     }
 
+    /** @return 物品重量，单位为千克 */
     public int getWeight() {
         return weight;
     }
 
+    /** @return 含名称、重量和说明的展示文字 */
     public String getDescription() {
         return name + " (" + weight + " kg): " + description;
     }

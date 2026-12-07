@@ -53,3 +53,30 @@ java -cp out cn.edu.whut.sept.zuul.GameTest
 新增 `Item` 类保存物品名称、描述和重量。`Room` 使用按放入顺序排列的集合保存物品，避免同名物品覆盖。地图中的起点、阶梯教室、酒吧和机房各放入一件物品。玩家输入 `look` 时，可查看当前位置、出口和物品详情。多余参数会得到提示。
 
 回归测试增加起点查看、进入其他房间查看及无效参数三种情况，运行结果为 `12 tests passed`。
+
+## 8. 功能扩充三：玩家背包
+
+新增 `Player` 类保存姓名、当前位置、最大负重和背包。玩家可用 `take <物品>` 从当前房间拾取物品，用 `drop <物品>` 或 `drop all` 丢弃，用 `items` 同时查看房间物品、随身物品及总重量。默认玩家最大负重为 5 kg。超重、物品不存在、空背包等情况都有提示，操作失败时不改变房间或背包内容。
+
+`Game` 将当前位置交给 `Player` 管理，移动和回退都更新玩家位置。物品在房间与背包之间转移，不会复制。
+
+```mermaid
+classDiagram
+    Game --> Parser : 读取命令
+    Game --> Player : 管理玩家
+    Game --> Room : 管理回退历史
+    Player --> Room : 当前所在房间
+    Player o-- Item : 背包物品
+    Room o-- Item : 房间物品
+    Room --> Room : 出口连接
+```
+
+## 9. 最终测试
+
+交互回归测试覆盖原有命令、逐层回退、查看物品、拾取、单件及全部丢弃、超重、房间物品总重量和异常输入，共 22 个用例。玩家单元测试覆盖初始位置、负重上限、重复物品、丢弃和房间物品状态，共 9 个用例。
+
+```bash
+javac -encoding UTF-8 -d out src/cn/edu/whut/sept/zuul/*.java test/cn/edu/whut/sept/zuul/*.java
+java -cp out cn.edu.whut.sept.zuul.GameTest
+java -cp out cn.edu.whut.sept.zuul.PlayerTest
+```

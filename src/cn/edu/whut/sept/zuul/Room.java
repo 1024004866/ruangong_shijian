@@ -115,18 +115,29 @@ public class Room
         return items.remove(name);
     }
 
+    /** @return 房间内物品总重量，单位为千克 */
+    public int getTotalItemWeight()
+    {
+        int total = 0;
+        for (Item item : items.values()) {
+            total += item.getWeight();
+        }
+        return total;
+    }
+
     /**
-     * @return 房间内所有物品的描述
+     * @return 房间内所有物品的描述及总重量
      */
     public String getItemsDescription()
     {
         if (items.isEmpty()) {
-            return "Items: none";
+            return "Items: none\nTotal weight: 0 kg";
         }
         StringBuilder result = new StringBuilder("Items:");
         for (Item item : items.values()) {
             result.append("\n- ").append(item.getDescription());
         }
+        result.append("\nTotal weight: ").append(getTotalItemWeight()).append(" kg");
         return result.toString();
     }
 }

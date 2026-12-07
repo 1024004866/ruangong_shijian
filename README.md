@@ -61,3 +61,24 @@
 1. 以UML图表示的样例工程软件结构；
 2. 在所有源代码文件中完成源代码标注和扩充，并通过git提交到代码库；；
 3. 每位同学在项目根目录下创建一个名称为REPORT.md的文件（与README.md文件同级），以markdown语法格式编写本实训任务的报告，主要包含样例工程的代码结构分析（可以用UML类图及文字进行说明），以及自己改进的功能实现说明；
+
+## 当前版本运行方式
+
+在仓库根目录使用 JDK 21 和 Git Bash：
+
+```bash
+mkdir -p out
+javac -encoding UTF-8 -d out src/cn/edu/whut/sept/zuul/*.java test/cn/edu/whut/sept/zuul/*.java
+java -cp out cn.edu.whut.sept.zuul.Main
+```
+
+游戏支持 `help`、`go <方向>`、`back`、`look`、`take <物品>`、`drop <物品>`、`drop all`、`items` 和 `quit`。物品名称是单词；`items` 会列出当前房间及背包的物品和重量。
+
+运行测试：
+
+```bash
+java -cp out cn.edu.whut.sept.zuul.GameTest
+java -cp out cn.edu.whut.sept.zuul.PlayerTest
+```
+
+设计、类图和测试记录见 [REPORT.md](REPORT.md)。

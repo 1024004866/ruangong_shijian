@@ -29,7 +29,25 @@ public class GameTest {
         assertOutputSequence("go east\nlook\nquit\n",
                 "You are in a lecture theater.", "Items:", "laptop (4 kg): a student laptop");
         assertOutputContains("look at\nquit\n", "Look takes no argument.");
-        System.out.println("12 tests passed");
+        assertOutputSequence("take map\nitems\nquit\n", "Taken: map.", "Items: none",
+                "Carrying (1/5 kg):", "map (1 kg): a campus map");
+        assertOutputSequence("take map\ndrop map\nlook\nquit\n", "Taken: map.",
+                "Dropped: map.", "map (1 kg): a campus map");
+        assertOutputSequence("take map\ngo east\ntake laptop\nback\ngo west\ntake coin\nitems\nquit\n",
+                "Taken: map.", "Taken: laptop.", "Too heavy to carry.",
+                "coin (1 kg): a commemorative coin", "Carrying (5/5 kg):");
+        assertOutputSequence("take map\ngo east\ntake laptop\ndrop all\nitems\nquit\n",
+                "Taken: laptop.", "Dropped all items.", "map (1 kg): a campus map",
+                "laptop (4 kg): a student laptop", "Carrying (0/5 kg): none");
+        assertOutputContains("take\nquit\n", "Take what?");
+        assertOutputContains("take missing\nquit\n", "There is no such item here.");
+        assertOutputContains("drop map\nquit\n", "You are not carrying that.");
+        assertOutputContains("drop all\nquit\n", "You are carrying nothing.");
+        assertOutputContains("items extra\nquit\n", "Items takes no argument.");
+        assertOutputSequence("items\ntake map\nitems\nquit\n",
+                "Total weight: 1 kg", "Taken: map.", "Total weight: 0 kg",
+                "Carrying (1/5 kg):");
+        System.out.println("22 tests passed");
     }
 
     private static void assertOutputContains(String input, String expected) {
