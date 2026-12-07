@@ -28,3 +28,16 @@ classDiagram
 ## 3. 现有问题与改进计划
 
 `Game.processCommand()` 用连续的 `if/else if` 分派命令。新增命令时，需要修改这个方法及 `CommandWords`，命令越多，方法越长。后续计划改进命令分派，并增加功能和对应测试。
+
+## 4. 命令分派改进
+
+将 `Game.processCommand()` 中的连续条件判断改为命令处理映射。游戏初始化时注册 `help`、`go` 和 `quit` 的处理方法；收到命令后按命令词查找并调用。新增命令仍需在 `CommandWords` 中声明，并在 `Game` 中注册处理方法，但不再扩展分派方法的条件分支。
+
+## 5. 测试记录
+
+`test/cn/edu/whut/sept/zuul/GameTest.java` 通过模拟终端输入检查六种情况：帮助、有效移动、缺少方向、无效方向、未知命令，以及带参数的退出命令后继续游戏。使用 JDK 21 编译并运行，结果为 `6 tests passed`。
+
+```bash
+javac -encoding UTF-8 -d out src/cn/edu/whut/sept/zuul/*.java test/cn/edu/whut/sept/zuul/GameTest.java
+java -cp out cn.edu.whut.sept.zuul.GameTest
+```

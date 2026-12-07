@@ -1,5 +1,9 @@
 package cn.edu.whut.sept.zuul;
 
+import java.util.HashMap;
+import java.util.Map;
+import java.util.function.Function;
+
 /**
  * 控制 World of Zuul 游戏的地图、命令循环和玩家当前位置。
  */
@@ -7,14 +11,25 @@ public class Game
 {
     private Parser parser;
     private Room currentRoom;
+    private final Map<String, Function<Command, Boolean>> handlers = new HashMap<>();
 
     /**
-     * 创建游戏，初始化地图和命令解析器。
+     * 创建游戏，初始化地图、解析器和命令处理方法。
      */
     public Game()
     {
         createRooms();
         parser = new Parser();
+
+        handlers.put("help", command -> {
+            printHelp();
+            return false;
+        });
+        handlers.put("go", command -> {
+            goRoom(command);
+            return false;
+        });
+        handlers.put("quit", this::quit);
     }
 
     /**
@@ -39,6 +54,7 @@ public class Game
 
         lab.setExit("north", outside);
         lab.setExit("east", office);
+
         office.setExit("west", lab);
 
         currentRoom = outside;
@@ -73,31 +89,24 @@ public class Game
     }
 
     /**
-     * 根据命令词调用对应的处理方法。
+     * 查找并执行命令对应的处理方法。
      *
      * @param command 解析器生成的命令
-     * @return 玩家输入有效的退出命令时返回 true，否则返回 false
+     * @return 游戏结束时返回 true，否则返回 false
      */
     private boolean processCommand(Command command)
     {
-        boolean wantToQuit = false;
-
         if (command.isUnknown()) {
             System.out.println("I don't know what you mean...");
             return false;
         }
 
-        String commandWord = command.getCommandWord();
-        if (commandWord.equals("help")) {
-            printHelp();
+        Function<Command, Boolean> handler = handlers.get(command.getCommandWord());
+        if (handler == null) {
+            System.out.println("I don't know what you mean...");
+            return false;
         }
-        else if (commandWord.equals("go")) {
-            goRoom(command);
-        }
-        else if (commandWord.equals("quit")) {
-            wantToQuit = quit(command);
-        }
-        return wantToQuit;
+        return handler.apply(command);
     }
 
     /**
