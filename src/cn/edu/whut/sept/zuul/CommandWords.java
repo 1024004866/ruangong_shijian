@@ -6,7 +6,7 @@ package cn.edu.whut.sept.zuul;
 public class CommandWords
 {
     private static final String[] validCommands = {
-            "go", "back", "quit", "help"
+            "go", "back", "look", "quit", "help"
     };
 
     /**

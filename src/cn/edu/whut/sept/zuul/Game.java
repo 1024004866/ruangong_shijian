@@ -36,6 +36,10 @@ public class Game
             goBack(command);
             return false;
         });
+        handlers.put("look", command -> {
+            look(command);
+            return false;
+        });
         handlers.put("quit", this::quit);
     }
 
@@ -63,6 +67,11 @@ public class Game
         lab.setExit("east", office);
 
         office.setExit("west", lab);
+
+        outside.addItem(new Item("map", "a campus map", 1));
+        theater.addItem(new Item("laptop", "a student laptop", 4));
+        pub.addItem(new Item("coin", "a commemorative coin", 1));
+        lab.addItem(new Item("book", "a programming textbook", 3));
 
         currentRoom = outside;
     }
@@ -170,6 +179,21 @@ public class Game
             currentRoom = roomHistory.pop();
             System.out.println(currentRoom.getLongDescription());
         }
+    }
+
+    /**
+     * 输出当前房间的描述、出口和物品。
+     *
+     * @param command 不接受第二个词的查看命令
+     */
+    private void look(Command command)
+    {
+        if (command.hasSecondWord()) {
+            System.out.println("Look takes no argument.");
+            return;
+        }
+        System.out.println(currentRoom.getLongDescription());
+        System.out.println(currentRoom.getItemsDescription());
     }
 
     /**

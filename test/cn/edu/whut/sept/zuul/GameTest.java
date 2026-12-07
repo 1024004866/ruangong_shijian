@@ -25,7 +25,11 @@ public class GameTest {
         assertOutputSequence("go east\nback west\nback\nquit\n",
                 "You are in a lecture theater.", "Back takes no direction.",
                 "You are outside the main entrance");
-        System.out.println("9 tests passed");
+        assertOutputContains("look\nquit\n", "map (1 kg): a campus map");
+        assertOutputSequence("go east\nlook\nquit\n",
+                "You are in a lecture theater.", "Items:", "laptop (4 kg): a student laptop");
+        assertOutputContains("look at\nquit\n", "Look takes no argument.");
+        System.out.println("12 tests passed");
     }
 
     private static void assertOutputContains(String input, String expected) {

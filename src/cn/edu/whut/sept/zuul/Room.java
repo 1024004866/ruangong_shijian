@@ -2,6 +2,8 @@ package cn.edu.whut.sept.zuul;
 
 import java.util.Set;
 import java.util.HashMap;
+import java.util.LinkedHashMap;
+import java.util.Map;
 
 /**
  * 表示游戏中的一个房间，保存房间描述和各方向的出口。
@@ -10,6 +12,7 @@ public class Room
 {
     private String description;
     private HashMap<String, Room> exits;
+    private final Map<String, Item> items = new LinkedHashMap<>();
 
     /**
      * 创建房间。
@@ -77,5 +80,53 @@ public class Room
     public Room getExit(String direction)
     {
         return exits.get(direction);
+    }
+
+    /**
+     * 将物品放入房间，同名物品不覆盖已有物品。
+     *
+     * @param item 要放入的物品
+     * @return 成功放入时返回 true
+     */
+    public boolean addItem(Item item)
+    {
+        if (items.containsKey(item.getName())) {
+            return false;
+        }
+        items.put(item.getName(), item);
+        return true;
+    }
+
+    /**
+     * @param name 物品名称
+     * @return 房间中的物品，找不到时返回 null
+     */
+    public Item getItem(String name)
+    {
+        return items.get(name);
+    }
+
+    /**
+     * @param name 物品名称
+     * @return 移出的物品，找不到时返回 null
+     */
+    public Item removeItem(String name)
+    {
+        return items.remove(name);
+    }
+
+    /**
+     * @return 房间内所有物品的描述
+     */
+    public String getItemsDescription()
+    {
+        if (items.isEmpty()) {
+            return "Items: none";
+        }
+        StringBuilder result = new StringBuilder("Items:");
+        for (Item item : items.values()) {
+            result.append("\n- ").append(item.getDescription());
+        }
+        return result.toString();
     }
 }
